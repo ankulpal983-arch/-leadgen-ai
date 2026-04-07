@@ -1,0 +1,439 @@
+/**
+ * Global Styles for Lead Generation App
+ * 
+ * This file contains:
+ * - Tailwind directives
+ * - Custom CSS variables
+ * - Global styles and utilities
+ * - Custom scrollbar styling
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   TAILWIND DIRECTIVES
+   These tell Tailwind where to inject its styles
+   ═══════════════════════════════════════════════════════════════ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES (Variables)
+   Define reusable values for colors, spacing, etc.
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* Primary gradient colors */
+  --color-primary: #3b82f6;
+  --color-primary-dark: #2563eb;
+  --color-accent: #9333ea;
+  --color-accent-light: #a855f7;
+  
+  /* Dark theme colors */
+  --bg-dark-950: #020617;
+  --bg-dark-900: #0f172a;
+  --bg-dark-800: #1e293b;
+  --bg-dark-700: #334155;
+  
+  /* Text colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  /* Border colors */
+  --border-color: #334155;
+  --border-focus: #3b82f6;
+  
+  /* Spacing */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE STYLES
+   Global styles applied to all elements
+   ═══════════════════════════════════════════════════════════════ */
+@layer base {
+  /* Set default font family */
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* Smooth scrolling for the whole page */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Better box-sizing defaults */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  /* Remove default margins and padding */
+  * {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Better text rendering */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Remove default button styles */
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font: inherit;
+  }
+  
+  /* Remove default input styles */
+  input, select, textarea {
+    font: inherit;
+  }
+  
+  /* Remove default list styles */
+  ul, ol {
+    list-style: none;
+  }
+  
+  /* Better link defaults */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR STYLING
+   Make scrollbars match our dark theme
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark-900);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-dark-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-dark-700) var(--bg-dark-900);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   Reusable utility classes for common patterns
+   ═══════════════════════════════════════════════════════════════ */
+@layer utilities {
+  /* Gradient text effect */
+  .text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Glow effect for buttons */
+  .glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+  }
+  
+  /* Card hover lift effect */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Focus ring for accessibility */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENT STYLES
+   Styles for specific component types
+   ═══════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Primary gradient button */
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold text-white;
+    background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  /* Secondary button (outlined) */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-semibold border-2 border-slate-600 text-slate-300;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-secondary:hover {
+    @apply border-slate-400 text-slate-100;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  /* Form input styling */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500;
+    transition: all 0.2s ease;
+  }
+  
+  .form-input:focus {
+    @apply border-blue-500 outline-none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+  
+  /* Card styling */
+  .card {
+    @apply bg-slate-800 rounded-xl border border-slate-700;
+  }
+  
+  /* Table styling */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-slate-700;
+  }
+  
+  .table {
+    @apply w-full text-left;
+  }
+  
+  .table th {
+    @apply px-4 py-3 bg-slate-900 text-slate-400 font-semibold text-sm uppercase tracking-wider;
+  }
+  
+  .table td {
+    @apply px-4 py-3 border-t border-slate-700;
+  }
+  
+  .table tr:hover td {
+    @apply bg-slate-700/50;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RANGE SLIDER STYLING
+   Custom styles for the results count slider
+   ═══════════════════════════════════════════════════════════════ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #334155;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 15px rgba(59, 130, 246, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHECKBOX STYLING
+   Custom checkbox styles
+   ═══════════════════════════════════════════════════════════════ */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #475569;
+  border-radius: 4px;
+  background: #1e293b;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+  border-color: transparent;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input[type="checkbox"]:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SELECT DROPDOWN STYLING
+   Custom select styles
+   ═══════════════════════════════════════════════════════════════ */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOADING SPINNER
+   Styles for loading indicators
+   ═══════════════════════════════════════════════════════════════ */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(59, 130, 246, 0.3);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS BAR ANIMATION
+   Smooth transition for progress bar
+   ═══════════════════════════════════════════════════════════════ */
+.progress-bar-fill {
+  transition: width 0.3s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE UTILITIES
+   Mobile-specific adjustments
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .btn-primary,
+  .btn-secondary {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .form-input {
+    @apply px-3 py-2 text-sm;
+  }
+  
+  .table th,
+  .table td {
+    @apply px-2 py-2 text-sm;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRINT STYLES
+   Styles for printing pages
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
